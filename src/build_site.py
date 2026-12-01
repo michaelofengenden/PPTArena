@@ -54,13 +54,13 @@ def case_categories(pairs):
 
 
 def build(out_dir):
+    out_dir = Path(out_dir).resolve()      # before the chdir, so a relative path means what the caller meant
     os.chdir(SRC)
     sys.path.insert(0, str(SRC))
     with contextlib.redirect_stdout(io.StringIO()):
         import app as flask_app
     from flask import render_template
 
-    out_dir = Path(out_dir).resolve()
     shutil.rmtree(out_dir, ignore_errors=True)
     out_dir.mkdir(parents=True)
 

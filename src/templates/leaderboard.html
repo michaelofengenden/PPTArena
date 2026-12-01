@@ -16,6 +16,7 @@
     <title>PPTArena: LLM PowerPoint Editing Benchmark</title>
     <meta name="description"
         content="PPTArena is a benchmark for agentic PowerPoint editing: 100 real decks, 1,300+ paired edit instructions, scored on instruction following and visual quality by VLM judges.">
+    {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     <link rel="icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='800' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +30,7 @@
     <header class="wrap site-head">
         <a class="wordmark" href="{{ url_for('evaluation_page') }}">PPTArena</a>
         <nav class="site-nav" aria-label="Site">
-            <a href="{{ url_for('workspace_page') }}">Live evaluation</a>
+            <a href="{{ url_for('workspace_page') }}">{{ 'Cases' if static_site else 'Live evaluation' }}</a>
             <a href="https://arxiv.org/abs/2512.03042">Paper</a>
             <a href="https://github.com/michaelofengenden/PPTArena">Code</a>
             <a href="https://huggingface.co/datasets/mofengenden/PPTArena">Dataset</a>
@@ -200,8 +201,11 @@
                     <h3>Splits &amp; judges</h3>
                     <p>The full set covers all 100 cases; the hard subset is a matched 25-case slice used for
                         cost-sensitive agent comparisons. Rows are judged by GPT-6.2 Sol unless a row says
-                        otherwise, and every case can be re-run and re-judged in the
-                        <a href="{{ url_for('workspace_page') }}">live evaluation</a>.</p>
+                        otherwise, and every case can be
+                        {% if static_site %}opened in the <a href="{{ url_for('workspace_page') }}">case browser</a>
+                        and re-run with the <a href="https://github.com/michaelofengenden/PPTArena#usage">code</a>.
+                        {% else %}re-run and re-judged in the
+                        <a href="{{ url_for('workspace_page') }}">live evaluation</a>.{% endif %}</p>
                 </div>
             </div>
         </section>

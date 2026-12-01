@@ -4,10 +4,10 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2512.03042-b31b1b.svg)](https://arxiv.org/abs/2512.03042)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-ffd21e.svg)](https://huggingface.co/datasets/mofengenden/PPTArena)
-[![Live Leaderboard](https://img.shields.io/badge/%F0%9F%8F%86%20Live-Leaderboard-2563eb.svg)](https://ppt-arena.onrender.com/evaluation)
+[![Live Leaderboard](https://img.shields.io/badge/%F0%9F%8F%86%20Live-Leaderboard-2563eb.svg)](https://pptarena.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**[Paper](https://arxiv.org/abs/2512.03042) · [Dataset on Hugging Face](https://huggingface.co/datasets/mofengenden/PPTArena) · [Live Leaderboard & WebApp](https://ppt-arena.onrender.com/evaluation)**
+**[Paper](https://arxiv.org/abs/2512.03042) · [Dataset on Hugging Face](https://huggingface.co/datasets/mofengenden/PPTArena) · [Leaderboard & Case Browser](https://pptarena.com)**
 
 </div>
 
@@ -27,7 +27,7 @@ The benchmark dataset is available on [Hugging Face](https://huggingface.co/data
 - **Multi-Modal Judge**: Automated evaluation using VLM-as-a-judge for both instruction following and visual quality.
 - **Comprehensive Benchmark**: Covers diverse tasks including text editing, chart manipulation, layout adjustments, and image handling.
 
-**Live leaderboard:** [ppt-arena.onrender.com/evaluation](https://ppt-arena.onrender.com/evaluation) · **Live evaluation webapp:** [ppt-arena.onrender.com/workspace](https://ppt-arena.onrender.com/workspace)
+**Leaderboard:** [pptarena.com](https://pptarena.com) · **Case browser:** [pptarena.com/cases](https://pptarena.com/cases/) · **Live evaluation:** run the app locally (see [Usage](#usage))
 
 <div align="center">
 <img src="src/pptarenawebapp.png" alt="PPTArena Teaser" width="100%">
@@ -77,6 +77,10 @@ The benchmark dataset is available on [Hugging Face](https://huggingface.co/data
     - Select a test case to see the Original and Ground Truth side by side.
     - Click "Generate prediction" to run the agent on the task (or upload your own prediction `.pptx`).
     - Use "Call LLM judge" to score the result on instruction following and visual quality.
+
+## Website
+
+[pptarena.com](https://pptarena.com) is a static site on GitHub Pages. Every push to `main` rebuilds it with `python src/build_site.py` (see `.github/workflows/pages.yml`), so the leaderboard updates as soon as new results land in the repo.
 
 ## Citation
 

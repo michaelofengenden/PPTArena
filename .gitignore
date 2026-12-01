@@ -57,3 +57,5 @@ agent_bench/run.log
 #   src/Main Results/chatgpt_agent_samples_judge_results1.csv
 #   src/benchmark_runs/minimax_agent_samples_judge_results.csv
 #   src/benchmark_runs/gemini_cli_subset25_rejudge_gpt51.csv
+# Static site build output (src/build_site.py)
+_site/

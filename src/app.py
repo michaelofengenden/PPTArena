@@ -916,11 +916,16 @@ def evaluation_page():
     """The leaderboard. Links that select a case belong to the live evaluation page."""
     if request.args.get('pair') or request.args.get('prediction_pptx_path'):
         return redirect(url_for('workspace_page', **request.args.to_dict(flat=True)))
+    return render_template('leaderboard.html', **leaderboard_context())
+
+
+def leaderboard_context():
+    """Template variables for the leaderboard page (shared with the static build in build_site.py)."""
     splits = leaderboard_view.summarize(get_leaderboard_data())
     cases_by_split, case_scores = get_case_scores()
     for split in splits:
         split["strip"] = leaderboard_view.case_strip(split["entries"], case_scores, cases_by_split[split["key"]])
-    return render_template('leaderboard.html', splits=splits, default_split='full')
+    return dict(splits=splits, default_split='full')
 
 
 @app.route('/workspace', methods=['GET'])

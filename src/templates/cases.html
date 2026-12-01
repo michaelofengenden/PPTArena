@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PBTH5F35HF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PBTH5F35HF');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPTArena: Benchmark cases</title>
+    <meta name="description"
+        content="Browse all 100 PPTArena cases: the edit instruction, the original deck and the ground-truth deck side by side.">
+    {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='800' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='workspace.css') }}">
+</head>
+
+<body>
+    <header class="wrap site-head">
+        <a class="wordmark" href="{{ url_for('evaluation_page') }}">PPTArena</a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="{{ url_for('evaluation_page') }}">Leaderboard</a>
+            <a href="{{ url_for('workspace_page') }}" aria-current="page">Cases</a>
+            <a href="https://arxiv.org/abs/2512.03042">Paper</a>
+            <a href="https://github.com/michaelofengenden/PPTArena">Code</a>
+            <a href="https://huggingface.co/datasets/mofengenden/PPTArena">Dataset</a>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        <section class="ws">
+            <div class="ws-head">
+                <div>
+                    <h1>Benchmark cases</h1>
+                    <p class="sub">All {{ evaluation_pairs | length }} cases: the instruction, the original deck and
+                        the ground truth, side by side.</p>
+                </div>
+                <span class="chip"><b id="casePosition" class="num"></b></span>
+            </div>
+
+            <div class="ws-grid">
+                <div class="card ws-card">
+                    <h3>Case</h3>
+                    <div class="body">
+                        <div>
+                            <label for="categoryFilter" class="field-label">Category</label>
+                            <select id="categoryFilter" class="input">
+                                <option value="">All categories</option>
+                                {% for category in categories %}
+                                <option value="{{ category }}">{{ category }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label for="caseSelector" class="field-label">Test case</label>
+                            <select id="caseSelector" class="input"></select>
+                        </div>
+                        <div class="actions" style="grid-template-columns:1fr 1fr; margin-top:auto;">
+                            <button type="button" id="prevCase" class="btn outline">Previous</button>
+                            <button type="button" id="nextCase" class="btn outline">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card ws-card">
+                    <h3>Instruction</h3>
+                    <div class="body">
+                        <div class="case-text">
+                            <b>Prompt</b>
+                            <span id="promptDisplay"></span>
+                        </div>
+                        <div class="case-text">
+                            <b>Edit type</b>
+                            <span id="editTypeDisplay"></span>
+                        </div>
+                        <div class="case-text" id="sourceRow" hidden>
+                            <b>Source</b>
+                            <span id="sourceDisplay"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card ws-card">
+                    <h3>Target outcome</h3>
+                    <div class="body">
+                        <div class="case-text" id="styleDisplay" style="max-height:230px; overflow:auto;"></div>
+                        <p class="hint" style="margin-top:auto;">To generate a prediction and score it with the VLM
+                            judge, <a href="https://github.com/michaelofengenden/PPTArena#usage">run the app
+                                locally</a> with your own API keys.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viewer">
+                <div class="card viewer-card">
+                    <div class="viewer-head">
+                        <h3>Original</h3>
+                        <div class="viewer-tools">
+                            <span class="file-tag" id="originalName"></span>
+                            <a class="upload-link" id="originalDownload" href="#">Download</a>
+                        </div>
+                    </div>
+                    <iframe id="originalViewer" class="pdf-viewer" title="Original deck" loading="lazy"></iframe>
+                </div>
+                <div class="card viewer-card">
+                    <div class="viewer-head">
+                        <h3>Ground truth</h3>
+                        <div class="viewer-tools">
+                            <span class="file-tag" id="groundTruthName"></span>
+                            <a class="upload-link" id="groundTruthDownload" href="#">Download</a>
+                        </div>
+                    </div>
+                    <iframe id="groundTruthViewer" class="pdf-viewer" title="Ground-truth deck"
+                        loading="lazy"></iframe>
+                </div>
+            </div>
+            <p class="hint" style="margin-top:12px;">Previews use the Microsoft Office viewer, which skips decks
+                over 10 MB. Download those to open them.</p>
+        </section>
+    </main>
+
+    <footer class="wrap site-foot"><span>PPTArena. Michael Ofengenden, Yunze Man, Ziqi Pang, Liang-Yan Gui, Yu-Xiong Wang</span><span><a href="{{ url_for('evaluation_page') }}">Leaderboard</a></span></footer>
+
+    <script id="casesData" type="application/json">{{ cases | tojson }}</script>
+    <script>
+        const DECK_BASE = {{ deck_base_url | tojson }};
+        const cases = JSON.parse(document.getElementById('casesData').textContent);
+        const $ = (id) => document.getElementById(id);
+        const selector = $('caseSelector');
+        const categoryFilter = $('categoryFilter');
+        let visible = cases;
+
+        const deckUrl = (path) => DECK_BASE + path.split('/').map(encodeURIComponent).join('/');
+        const viewerUrl = (path) =>
+            'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(deckUrl(path));
+        const fileName = (path) => path.split('/').pop();
+
+        function showDeck(prefix, path) {
+            $(prefix + 'Name').textContent = fileName(path);
+            $(prefix + 'Name').title = path;
+            $(prefix + 'Download').href = deckUrl(path);
+            $(prefix + 'Viewer').src = viewerUrl(path);
+        }
+
+        function show(name, { updateUrl = true } = {}) {
+            const item = visible.find((c) => c.name === name) || visible[0];
+            if (!item) return;
+            selector.value = item.name;
+            $('promptDisplay').textContent = item.prompt;
+            $('styleDisplay').textContent = item.style_target;
+            $('editTypeDisplay').textContent = [item.edit_type, ...item.category].filter(Boolean).join(' · ');
+            $('casePosition').textContent = `${visible.indexOf(item) + 1} of ${visible.length}`;
+
+            $('sourceRow').hidden = !item.source_url;
+            if (item.source_url) {
+                const link = document.createElement('a');
+                link.href = item.source_url;
+                link.textContent = new URL(item.source_url).hostname;
+                $('sourceDisplay').replaceChildren(link, item.license_note ? ' · ' + item.license_note : '');
+            }
+
+            showDeck('original', item.original);
+            showDeck('groundTruth', item.ground_truth);
+
+            if (updateUrl) {
+                const url = new URL(window.location.href);
+                url.searchParams.set('pair', item.name);
+                history.replaceState(null, '', url);
+            }
+        }
+
+        function fillSelector() {
+            const category = categoryFilter.value;
+            visible = category ? cases.filter((c) => c.category.includes(category)) : cases;
+            selector.replaceChildren(...visible.map((c) => new Option(c.name, c.name)));
+        }
+
+        function step(delta) {
+            const index = visible.findIndex((c) => c.name === selector.value);
+            show(visible[(index + delta + visible.length) % visible.length].name);
+        }
+
+        categoryFilter.addEventListener('change', () => { fillSelector(); show(selector.value); });
+        selector.addEventListener('change', () => show(selector.value));
+        $('prevCase').addEventListener('click', () => step(-1));
+        $('nextCase').addEventListener('click', () => step(1));
+
+        fillSelector();
+        const requested = new URLSearchParams(window.location.search).get('pair');
+        show(requested, { updateUrl: Boolean(requested) });
+    </script>
+</body>
+
+</html>

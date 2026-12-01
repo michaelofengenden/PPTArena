@@ -161,29 +161,30 @@ a {
 
 /* ---------- Leaderboard page ---------- */
 
+/* Kept short on purpose: the leaderboard should start well inside the first screen. */
 .intro {
-    padding-block: clamp(36px, 8vw, 84px) clamp(40px, 7vw, 72px);
+    padding-block: clamp(16px, 3.5vw, 36px) clamp(24px, 3.5vw, 36px);
 }
 
 .intro h1 {
-    max-width: 17ch;
-    font-size: clamp(2.3rem, 6.2vw, 4rem);
+    max-width: 32ch;
+    font-size: clamp(1.6rem, 3.4vw, 2.25rem);
     font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     text-wrap: balance;
 }
 
 .intro .lead {
-    margin-top: 22px;
-    max-width: 52ch;
-    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    margin-top: 12px;
+    max-width: 64ch;
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
     line-height: 1.45;
     color: var(--ink-2);
 }
 
 .intro .authors {
-    margin-top: 14px;
+    margin-top: 8px;
     font-size: 14px;
     color: var(--muted);
 }
